@@ -29,7 +29,7 @@ const olvyUser = {
   name: "Bruce Banner",
   email: "bruce.banner.049@mailinator.com",
   identifier: "88832787346",
-  language: "DE",
+  language: "en",
   designation: "Research Scientist",
   signup_date: "04-12-2026",
 };
