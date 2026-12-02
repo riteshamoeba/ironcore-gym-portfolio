@@ -23,17 +23,44 @@ contactForm.addEventListener("submit", (event) => {
 
 year.textContent = new Date().getFullYear();
 
-// Shared identity for the Olvy announcement widget and Messenger.
+window.$crisp = window.$crisp || [];
+window.CRISP_WEBSITE_ID = "0500d0b6-818a-44f8-83ce-35c02fe56e0d";
+
+(function () {
+  const script = document.createElement("script");
+  script.src = "https://client.crisp.chat/l.js";
+  script.async = true;
+  document.head.appendChild(script);
+})();
+
+// Shared user identity for the Olvy announcement widget and Messenger.
 const olvyWorkspaceAlias = "ritesholvytestworkspace";
 const olvyUser = {
-  name: "Alexander Morgan",
-  email: "ritesh.backups+690@gmail.com",
-  identifier: "202-555-0147",
+  name: "Satej Dhakane",
+  email: "satej@amoeboids.com",
+  identifier: "202-422-0147",
   language: "en",
-  company: "NovaTech Solutions",
-  designation: "Product Manager",
+  company: "Amoeboids Technologies",
+  designation: "Software Engineer",
   signup_date: "02-12-2026",
 };
+
+//Crisp user identity configuration.
+window.$crisp.push(["set", "user:nickname", [olvyUser.name]]);
+window.$crisp.push(["set", "user:email", [olvyUser.email]]);
+window.$crisp.push(["set", "user:company", [olvyUser.company]]);
+window.$crisp.push([
+  "set",
+  "session:data",
+  [[
+    ["identifier", olvyUser.identifier],
+    ["language", olvyUser.language],
+    ["designation", olvyUser.designation],
+    ["signup_date", olvyUser.signup_date],
+  ]],
+]);
+
+//Olvy messenger configuration. The messengerId is generated in the Olvy dashboard for each Messenger integration.
 const messengerId = "ba75dd3f-0630-43ff-ac87-bc0d7685b688";
 
 // Configure both integrations before their SDK scripts load.
