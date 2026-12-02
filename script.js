@@ -26,12 +26,13 @@ year.textContent = new Date().getFullYear();
 // Shared identity for the Olvy announcement widget and Messenger.
 const olvyWorkspaceAlias = "ritesholvytestworkspace";
 const olvyUser = {
-  name: "Bruce Banner",
-  email: "bruce.banner.049@mailinator.com",
-  identifier: "88832787346",
+  name: "Alexander Morgan",
+  email: "ritesh.backups+690@gmail.com",
+  identifier: "202-555-0147",
   language: "en",
-  designation: "Research Scientist",
-  signup_date: "04-12-2026",
+  company: "NovaTech Solutions",
+  designation: "Product Manager",
+  signup_date: "02-12-2026",
 };
 const messengerId = "ba75dd3f-0630-43ff-ac87-bc0d7685b688";
 
@@ -70,7 +71,7 @@ loadOlvyScript("https://staging.olvy.co/messenger.js", "Messenger");
 // Embedded announcements mount into #olvy-inline-widget as configured in Olvy.
 (function () {
   const surveyButton = document.getElementById("olvy-share-feedback");
-  const changelogButton = document.querySelector("#olvy-whats-new");
+  const changelogButton = document.querySelector("olvy-whats-new");
   const widgets = [
     { button: surveyButton, id: "cool_hugle_QdDqo" },
     { button: changelogButton, id: "busy_sanderson_OVIog" },
